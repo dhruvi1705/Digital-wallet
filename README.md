@@ -105,6 +105,9 @@ To use a temporary database, set `VAULT_DB` before starting the process.
 | GET    | `/api/transactions/{user_id}`         | Transaction history; supports `filter`, `search`, `limit`, `offset` |
 | GET    | `/api/transactions/{user_id}/summary` | Received, sent, count, and activity totals                          |
 | GET    | `/api/reconciliation`                 | Ledger and balance integrity report                                 |
+| GET    | `/api/audit`                          | Transaction audit trail                                             |
+| GET    | `/api/export`                         | Export wallet and transaction data                                  |
+| GET    | `/api/analytics`                      | Transaction and wallet activity metrics                             |
 
 Every top-up and transfer/payment request should include `Idempotency-Key: <UUID>`.
 

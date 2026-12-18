@@ -61,143 +61,145 @@
                                 class="icon-btn light" id="toggleBalance" aria-label="Hide balance"><i
                                     data-lucide="eye"></i></button></div>
                         <div class="balance-value" id="balanceValue">₹0.00</div>
-                        <div class="balance-foot>
-                            <div><small>Wallet account</small><strong id=" walletId">VAULT-ALICE</strong></div>
-                        <div class="active-pill"><span></span> Active</div>
+                        <div class="balance-foot">
+                            <div><small>Wallet account</small><strong id="walletId">VAULT-ALICE</strong></div>
+                            <div class="active-pill"><span></span> Active</div>
+                        </div>
+                    </article>
+                    <article class="quick-actions">
+                        <p>Quick actions</p><button data-modal="topup"><i data-lucide="plus"></i><span>Add
+                                money</span></button><button data-modal="transfer"><i data-lucide="send"></i><span>Send
+                                money</span></button><button data-modal="payment"><i data-lucide="store"></i><span>Pay
+                                shop</span></button><button data-view="transactions"><i
+                                data-lucide="history"></i><span>View
+                                history</span></button>
+                    </article>
                 </div>
-                </article>
-                <article class="quick-actions">
-                    <p>Quick actions</p><button data-modal="topup"><i data-lucide="plus"></i><span>Add
-                            money</span></button><button data-modal="transfer"><i data-lucide="send"></i><span>Send
-                            money</span></button><button data-modal="payment"><i data-lucide="store"></i><span>Pay
-                            shop</span></button><button data-view="transactions"><i data-lucide="history"></i><span>View
-                            history</span></button>
-                </article>
-        </div>
 
-        <section class="metrics-section">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">Financial overview</p>
-                    <h2>Money movement</h2>
-                </div>
-                <div class="period">Last 7 activity days</div>
-            </div>
-            <div class="metrics-grid">
-                <article class="metric">
-                    <div class="metric-icon sage"><i data-lucide="arrow-down-left"></i></div>
-                    <div><span>Total received</span><strong id="receivedValue">₹0.00</strong></div>
-                </article>
-                <article class="metric">
-                    <div class="metric-icon lime"><i data-lucide="arrow-up-right"></i></div>
-                    <div><span>Total sent</span><strong id="sentValue">₹0.00</strong></div>
-                </article>
-                <article class="metric">
-                    <div class="metric-icon ivory"><i data-lucide="layers"></i></div>
-                    <div><span>Transactions</span><strong id="transactionCount">0</strong></div>
-                </article>
-            </div>
-            <article class="chart-panel">
-                <div class="chart-head">
-                    <div><strong>Transaction activity</strong><small>Income and expenditure</small></div>
-                    <div class="legend"><span><i class="income-dot"></i>Received</span><span><i
-                                class="expense-dot"></i>Sent</span></div>
-                </div><canvas id="activityChart" height="180"></canvas>
-            </article>
-            <article class="chart-panel">
-                <div class="chart-head">
-                    <div><strong>Balance history</strong><small>Derived from actual wallet transactions</small></div>
-                </div><canvas id="balanceChart" height="180"></canvas>
-            </article>
-        </section>
-
-        <section class="recent-section">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">Latest activity</p>
-                    <h2>Recent transactions</h2>
-                </div><button class="text-btn" data-view="transactions">View all <i
-                        data-lucide="arrow-right"></i></button>
-            </div>
-            <div id="recentTable"></div>
-        </section>
-        </section>
-
-        <section id="transactionsView" class="view">
-            <div class="history-head">
-                <div>
-                    <p class="eyebrow">Account ledger</p>
-                    <h2>Transaction history</h2>
-                </div>
-                <div class="search-box"><i data-lucide="search"></i><input id="transactionSearch" type="search"
-                        placeholder="Search name or transaction ID"></div>
-            </div>
-            <div class="filter-row" id="filters"><button class="active" data-filter="all">All</button><button
-                    data-filter="incoming">Incoming</button><button data-filter="outgoing">Outgoing</button><button
-                    data-filter="topup">Top-ups</button></div>
-            <div id="historyTable"></div>
-            <button class="secondary-btn" id="exportTransactions"><i data-lucide="download"></i> Export CSV</button>
-        </section>
-
-        <section id="walletView" class="view">
-            <div class="wallet-detail">
-                <p class="eyebrow">Vault account</p>
-                <h2>Wallet</h2>
-                <article class="balance-card compact">
-                    <div class="balance-head"><span>Available balance</span></div>
-                    <div class="balance-value" id="walletDetailBalance">₹0.00</div>
-                    <div class="balance-foot">
-                        <div><small>Account ID</small><strong id="walletDetailId">VAULT-ALICE</strong></div>
+                <section class="metrics-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Financial overview</p>
+                            <h2>Money movement</h2>
+                        </div>
+                        <div class="period">Last 7 activity days</div>
                     </div>
-                </article><button class="primary-btn" data-modal="topup">Add money</button>
-            </div>
-        </section>
-
-        <section id="integrityView" class="view">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">Financial controls</p>
-                    <h2>Ledger & Integrity</h2>
-                </div><button class="secondary-btn" id="refreshIntegrity"><i data-lucide="refresh-cw"></i>
-                    Recheck</button>
-            </div>
-            <div class="integrity-grid" id="integrityGrid"></div>
-        </section>
-
-        <section id="reliabilityView" class="view">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">Isolated testing</p>
-                    <h2>Reliability Lab</h2>
-                </div>
-            </div>
-            <div class="lab-layout">
-                <article class="lab-config">
-                    <h3>Simulation configuration</h3>
-                    <div class="field"><label for="labScenario">Scenario</label><select id="labScenario">
-                            <option value="duplicate">Duplicate payment simulation</option>
-                            <option value="concurrent">Concurrent payments</option>
-                            <option value="network_retry">Network response failure & retry</option>
-                            <option value="insufficient">Insufficient balance protection</option>
-                            <option value="reconciliation">Ledger reconciliation</option>
-                        </select></div>
-                    <div class="field"><label for="labInitial">Initial balance (₹)</label><input id="labInitial"
-                            type="number" min="0.01" step="0.01" value="1000"></div>
-                    <div class="field"><label for="labAmount">Payment amount (₹)</label><input id="labAmount"
-                            type="number" min="0.01" step="0.01" value="100"></div>
-                    <div class="field"><label for="labRequests">Simultaneous requests</label><input id="labRequests"
-                            type="number" min="1" max="50" value="20"></div><button class="primary-btn"
-                        id="runReliability">Run isolated simulation</button><small class="lab-note">Uses a temporary
-                        database. Demonstration balances are never modified.</small>
-                </article>
-                <article class="lab-results" id="labResults">
-                    <div class="empty-state"><i data-lucide="flask-conical"></i>
-                        <h3>No simulation run</h3>
-                        <p>Configure a scenario and execute a real isolated test.</p>
+                    <div class="metrics-grid">
+                        <article class="metric">
+                            <div class="metric-icon sage"><i data-lucide="arrow-down-left"></i></div>
+                            <div><span>Total received</span><strong id="receivedValue">₹0.00</strong></div>
+                        </article>
+                        <article class="metric">
+                            <div class="metric-icon lime"><i data-lucide="arrow-up-right"></i></div>
+                            <div><span>Total sent</span><strong id="sentValue">₹0.00</strong></div>
+                        </article>
+                        <article class="metric">
+                            <div class="metric-icon ivory"><i data-lucide="layers"></i></div>
+                            <div><span>Transactions</span><strong id="transactionCount">0</strong></div>
+                        </article>
                     </div>
-                </article>
-            </div>
-        </section>
+                    <article class="chart-panel">
+                        <div class="chart-head">
+                            <div><strong>Transaction activity</strong><small>Income and expenditure</small></div>
+                            <div class="legend"><span><i class="income-dot"></i>Received</span><span><i
+                                        class="expense-dot"></i>Sent</span></div>
+                        </div><canvas id="activityChart" height="180"></canvas>
+                    </article>
+                    <article class="chart-panel">
+                        <div class="chart-head">
+                            <div><strong>Balance history</strong><small>Derived from actual wallet transactions</small>
+                            </div>
+                        </div><canvas id="balanceChart" height="180"></canvas>
+                    </article>
+                </section>
+
+                <section class="recent-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Latest activity</p>
+                            <h2>Recent transactions</h2>
+                        </div><button class="text-btn" data-view="transactions">View all <i
+                                data-lucide="arrow-right"></i></button>
+                    </div>
+                    <div id="recentTable"></div>
+                </section>
+            </section>
+
+            <section id="transactionsView" class="view">
+                <div class="history-head">
+                    <div>
+                        <p class="eyebrow">Account ledger</p>
+                        <h2>Transaction history</h2>
+                    </div>
+                    <div class="search-box"><i data-lucide="search"></i><input id="transactionSearch" type="search"
+                            placeholder="Search name or transaction ID"></div>
+                </div>
+                <div class="filter-row" id="filters"><button class="active" data-filter="all">All</button><button
+                        data-filter="incoming">Incoming</button><button data-filter="outgoing">Outgoing</button><button
+                        data-filter="topup">Top-ups</button></div>
+                <div id="historyTable"></div>
+                <button class="secondary-btn" id="exportTransactions"><i data-lucide="download"></i> Export CSV</button>
+            </section>
+
+            <section id="walletView" class="view">
+                <div class="wallet-detail">
+                    <p class="eyebrow">Vault account</p>
+                    <h2>Wallet</h2>
+                    <article class="balance-card compact">
+                        <div class="balance-head"><span>Available balance</span></div>
+                        <div class="balance-value" id="walletDetailBalance">₹0.00</div>
+                        <div class="balance-foot">
+                            <div><small>Account ID</small><strong id="walletDetailId">VAULT-ALICE</strong></div>
+                        </div>
+                    </article><button class="primary-btn" data-modal="topup">Add money</button>
+                </div>
+            </section>
+
+            <section id="integrityView" class="view">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Financial controls</p>
+                        <h2>Ledger & Integrity</h2>
+                    </div><button class="secondary-btn" id="refreshIntegrity"><i data-lucide="refresh-cw"></i>
+                        Recheck</button>
+                </div>
+                <div class="integrity-grid" id="integrityGrid"></div>
+            </section>
+
+            <section id="reliabilityView" class="view">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Isolated testing</p>
+                        <h2>Reliability Lab</h2>
+                    </div>
+                </div>
+                <div class="lab-layout">
+                    <article class="lab-config">
+                        <h3>Simulation configuration</h3>
+                        <div class="field"><label for="labScenario">Scenario</label><select id="labScenario">
+                                <option value="duplicate">Duplicate payment simulation</option>
+                                <option value="concurrent">Concurrent payments</option>
+                                <option value="network_retry">Network response failure & retry</option>
+                                <option value="insufficient">Insufficient balance protection</option>
+                                <option value="reconciliation">Ledger reconciliation</option>
+                            </select></div>
+                        <div class="field"><label for="labInitial">Initial balance (₹)</label><input id="labInitial"
+                                type="number" min="0.01" step="0.01" value="1000"></div>
+                        <div class="field"><label for="labAmount">Payment amount (₹)</label><input id="labAmount"
+                                type="number" min="0.01" step="0.01" value="100"></div>
+                        <div class="field"><label for="labRequests">Simultaneous requests</label><input id="labRequests"
+                                type="number" min="1" max="50" value="20"></div><button class="primary-btn"
+                            id="runReliability">Run isolated simulation</button><small class="lab-note">Uses a temporary
+                            database. Demonstration balances are never modified.</small>
+                    </article>
+                    <article class="lab-results" id="labResults">
+                        <div class="empty-state"><i data-lucide="flask-conical"></i>
+                            <h3>No simulation run</h3>
+                            <p>Configure a scenario and execute a real isolated test.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
         </div>
     </main>
 

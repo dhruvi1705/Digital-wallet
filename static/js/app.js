@@ -59,16 +59,22 @@ async function loadUsers() {
 async function loadWallet() {
   state.wallet = await api(`/api/wallet/${state.userId}`);
   const u = state.users.find((x) => x.id === state.userId) || {};
-  $("#profileName").textContent = u.name || state.userId;
-  $("#profileType").textContent =
-    u.account_type === "merchant" ? "Merchant wallet" : "Personal wallet";
-  $("#profileInitial").textContent = (u.name || "?")[0];
-  $("#balanceValue").textContent = state.balanceHidden
-    ? "••••••"
-    : paise(state.wallet.balance_paise);
-  $("#walletDetailBalance").textContent = paise(state.wallet.balance_paise);
-  $("#walletId").textContent = `VAULT-${state.userId.toUpperCase()}`;
-  $("#walletDetailId").textContent = `VAULT-${state.userId.toUpperCase()}`;
+  if ($("#profileName")) $("#profileName").textContent = u.name || state.userId;
+  if ($("#profileType"))
+    $("#profileType").textContent =
+      u.account_type === "merchant" ? "Merchant wallet" : "Personal wallet";
+  if ($("#profileInitial"))
+    $("#profileInitial").textContent = (u.name || "?")[0];
+  if ($("#balanceValue"))
+    $("#balanceValue").textContent = state.balanceHidden
+      ? "••••••"
+      : paise(state.wallet.balance_paise);
+  if ($("#walletDetailBalance"))
+    $("#walletDetailBalance").textContent = paise(state.wallet.balance_paise);
+  if ($("#walletId"))
+    $("#walletId").textContent = `VAULT-${state.userId.toUpperCase()}`;
+  if ($("#walletDetailId"))
+    $("#walletDetailId").textContent = `VAULT-${state.userId.toUpperCase()}`;
 }
 async function loadSummary() {
   const s = await api(`/api/transactions/${state.userId}/summary`);
@@ -517,8 +523,6 @@ async function runReliability() {
 }
 
 async function init() {
-  await loadUsers();
-  await refreshAll();
   icons();
   $("#currentDate").textContent = new Date().toLocaleDateString("en-IN", {
     weekday: "long",
@@ -526,16 +530,17 @@ async function init() {
     month: "long",
     year: "numeric",
   });
+
   $("#accountSwitch").onchange = (e) => {
     state.userId = e.target.value;
-    refreshAll();
+    refreshAll().catch((err) => toast(err.message, true));
   };
-  $$("[data-view]").forEach(
-    (b) => (b.onclick = () => openView(b.dataset.view)),
-  );
-  $$("[data-modal]").forEach(
-    (b) => (b.onclick = () => openModal(b.dataset.modal)),
-  );
+  document.addEventListener("click", (event) => {
+    const viewButton = event.target.closest("[data-view]");
+    if (viewButton) openView(viewButton.dataset.view);
+    const modalButton = event.target.closest("[data-modal]");
+    if (modalButton) openModal(modalButton.dataset.modal);
+  });
   $("#closeModal").onclick = closeModal;
   $("#modalBackdrop").onclick = (e) => {
     if (e.target === e.currentTarget) closeModal();

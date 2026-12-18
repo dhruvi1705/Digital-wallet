@@ -369,22 +369,17 @@ def reliability_run():
     started = time.perf_counter()
     try:
         topup(db_path, "alice", paise_to_rupees_text(initial_paise), str(uuid.uuid4()))
+        amount_text = paise_to_rupees_text(payment_paise)
         if scenario == "duplicate":
             key = str(uuid.uuid4())
-            first = transfer(
-                db_path, "alice", "bob", str(payment_paise / 100), key, "transfer"
-            )
-            second = transfer(
-                db_path, "alice", "bob", str(payment_paise / 100), key, "transfer"
-            )
+            transfer(db_path, "alice", "bob", amount_text, key, "transfer")
+            second = transfer(db_path, "alice", "bob", amount_text, key, "transfer")
             successful = 1
             duplicates = 1 if second.get("duplicate") else 0
         elif scenario == "network_retry":
             key = str(uuid.uuid4())
-            transfer(db_path, "alice", "bob", str(payment_paise / 100), key, "transfer")
-            retry = transfer(
-                db_path, "alice", "bob", str(payment_paise / 100), key, "transfer"
-            )
+            transfer(db_path, "alice", "bob", amount_text, key, "transfer")
+            retry = transfer(db_path, "alice", "bob", amount_text, key, "transfer")
             successful = 1
             duplicates = 1 if retry.get("duplicate") else 0
         elif scenario in ("concurrent", "insufficient"):
@@ -393,21 +388,18 @@ def reliability_run():
             def execute(index):
                 barrier.wait()
                 try:
-                    key = str(uuid.uuid4())
                     return (
                         "success",
                         transfer(
                             db_path,
                             "alice",
                             "bob",
-                            str(payment_paise / 100),
-                            key,
+                            amount_text,
+                            str(uuid.uuid4()),
                             "transfer",
                         ),
                     )
-                except Exception as exc:
-                    if getattr(exc, "status", 422) == 422:
-                        return ("rejected", None)
+                except Exception:
                     return ("rejected", None)
 
             with ThreadPoolExecutor(max_workers=count) as pool:
@@ -416,12 +408,7 @@ def reliability_run():
             rejected = sum(1 for result, _ in results if result == "rejected")
         else:
             transfer(
-                db_path,
-                "alice",
-                "bob",
-                str(payment_paise / 100),
-                str(uuid.uuid4()),
-                "transfer",
+                db_path, "alice", "bob", amount_text, str(uuid.uuid4()), "transfer"
             )
         duration_ms = round((time.perf_counter() - started) * 1000, 2)
         conn = get_connection(db_path)
