@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vault — Digital Wallet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+    <script src="/static/js/app.js" defer></script>
+</head>
+
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark"><span></span><span></span></div>
+            <div><strong>Vault</strong><small>Digital wallet</small></div>
+        </div>
+        <nav class="nav" aria-label="Main navigation">
+            <button class="nav-item active" data-view="overview"><i
+                    data-lucide="layout-grid"></i><span>Overview</span></button>
+            <button class="nav-item" data-view="transactions"><i
+                    data-lucide="arrow-left-right"></i><span>Transactions</span></button>
+            <button class="nav-item" data-view="wallet"><i data-lucide="wallet-cards"></i><span>Wallet</span></button>
+            <button class="nav-item" data-view="reliability"><i data-lucide="flask-conical"></i><span>Reliability
+                    Lab</span></button>
+            <button class="nav-item" data-view="integrity"><i data-lucide="shield-check"></i><span>Ledger &
+                    Integrity</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+            <label for="accountSwitch">Active account</label>
+            <select id="accountSwitch" aria-label="Switch demonstration account"></select>
+            <div class="system-status"><span></span> All systems operational</div>
+        </div>
+    </aside>
+
+    <main class="main-shell">
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+            <div>
+                <p class="eyebrow" id="currentDate"></p>
+                <h1 id="pageTitle">Overview</h1>
+            </div>
+            <div class="profile">
+                <div><strong id="profileName">Alice</strong><small id="profileType">Personal wallet</small></div>
+                <div class="avatar" id="profileInitial">A</div>
+            </div>
+        </header>
+
+        <div class="content">
+            <section id="overviewView" class="view active">
+                <div class="hero-grid">
+                    <article class="balance-card">
+                        <div class="balance-decoration"></div>
+                        <div class="balance-head"><span><i data-lucide="wallet"></i> Available balance</span><button
+                                class="icon-btn light" id="toggleBalance" aria-label="Hide balance"><i
+                                    data-lucide="eye"></i></button></div>
+                        <div class="balance-value" id="balanceValue">₹0.00</div>
+                        <div class="balance-foot>
+                            <div><small>Wallet account</small><strong id=" walletId">VAULT-ALICE</strong></div>
+                        <div class="active-pill"><span></span> Active</div>
+                </div>
+                </article>
+                <article class="quick-actions">
+                    <p>Quick actions</p><button data-modal="topup"><i data-lucide="plus"></i><span>Add
+                            money</span></button><button data-modal="transfer"><i data-lucide="send"></i><span>Send
+                            money</span></button><button data-modal="payment"><i data-lucide="store"></i><span>Pay
+                            shop</span></button><button data-view="transactions"><i data-lucide="history"></i><span>View
+                            history</span></button>
+                </article>
+        </div>
+
+        <section class="metrics-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Financial overview</p>
+                    <h2>Money movement</h2>
+                </div>
+                <div class="period">Last 7 activity days</div>
+            </div>
+            <div class="metrics-grid">
+                <article class="metric">
+                    <div class="metric-icon sage"><i data-lucide="arrow-down-left"></i></div>
+                    <div><span>Total received</span><strong id="receivedValue">₹0.00</strong></div>
+                </article>
+                <article class="metric">
+                    <div class="metric-icon lime"><i data-lucide="arrow-up-right"></i></div>
+                    <div><span>Total sent</span><strong id="sentValue">₹0.00</strong></div>
+                </article>
+                <article class="metric">
+                    <div class="metric-icon ivory"><i data-lucide="layers"></i></div>
+                    <div><span>Transactions</span><strong id="transactionCount">0</strong></div>
+                </article>
+            </div>
+            <article class="chart-panel">
+                <div class="chart-head">
+                    <div><strong>Transaction activity</strong><small>Income and expenditure</small></div>
+                    <div class="legend"><span><i class="income-dot"></i>Received</span><span><i
+                                class="expense-dot"></i>Sent</span></div>
+                </div><canvas id="activityChart" height="180"></canvas>
+            </article>
+            <article class="chart-panel">
+                <div class="chart-head">
+                    <div><strong>Balance history</strong><small>Derived from actual wallet transactions</small></div>
+                </div><canvas id="balanceChart" height="180"></canvas>
+            </article>
+        </section>
+
+        <section class="recent-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Latest activity</p>
+                    <h2>Recent transactions</h2>
+                </div><button class="text-btn" data-view="transactions">View all <i
+                        data-lucide="arrow-right"></i></button>
+            </div>
+            <div id="recentTable"></div>
+        </section>
+        </section>
+
+        <section id="transactionsView" class="view">
+            <div class="history-head">
+                <div>
+                    <p class="eyebrow">Account ledger</p>
+                    <h2>Transaction history</h2>
+                </div>
+                <div class="search-box"><i data-lucide="search"></i><input id="transactionSearch" type="search"
+                        placeholder="Search name or transaction ID"></div>
+            </div>
+            <div class="filter-row" id="filters"><button class="active" data-filter="all">All</button><button
+                    data-filter="incoming">Incoming</button><button data-filter="outgoing">Outgoing</button><button
+                    data-filter="topup">Top-ups</button></div>
+            <div id="historyTable"></div>
+            <button class="secondary-btn" id="exportTransactions"><i data-lucide="download"></i> Export CSV</button>
+        </section>
+
+        <section id="walletView" class="view">
+            <div class="wallet-detail">
+                <p class="eyebrow">Vault account</p>
+                <h2>Wallet</h2>
+                <article class="balance-card compact">
+                    <div class="balance-head"><span>Available balance</span></div>
+                    <div class="balance-value" id="walletDetailBalance">₹0.00</div>
+                    <div class="balance-foot">
+                        <div><small>Account ID</small><strong id="walletDetailId">VAULT-ALICE</strong></div>
+                    </div>
+                </article><button class="primary-btn" data-modal="topup">Add money</button>
+            </div>
+        </section>
+
+        <section id="integrityView" class="view">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Financial controls</p>
+                    <h2>Ledger & Integrity</h2>
+                </div><button class="secondary-btn" id="refreshIntegrity"><i data-lucide="refresh-cw"></i>
+                    Recheck</button>
+            </div>
+            <div class="integrity-grid" id="integrityGrid"></div>
+        </section>
+
+        <section id="reliabilityView" class="view">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Isolated testing</p>
+                    <h2>Reliability Lab</h2>
+                </div>
+            </div>
+            <div class="lab-layout">
+                <article class="lab-config">
+                    <h3>Simulation configuration</h3>
+                    <div class="field"><label for="labScenario">Scenario</label><select id="labScenario">
+                            <option value="duplicate">Duplicate payment simulation</option>
+                            <option value="concurrent">Concurrent payments</option>
+                            <option value="network_retry">Network response failure & retry</option>
+                            <option value="insufficient">Insufficient balance protection</option>
+                            <option value="reconciliation">Ledger reconciliation</option>
+                        </select></div>
+                    <div class="field"><label for="labInitial">Initial balance (₹)</label><input id="labInitial"
+                            type="number" min="0.01" step="0.01" value="1000"></div>
+                    <div class="field"><label for="labAmount">Payment amount (₹)</label><input id="labAmount"
+                            type="number" min="0.01" step="0.01" value="100"></div>
+                    <div class="field"><label for="labRequests">Simultaneous requests</label><input id="labRequests"
+                            type="number" min="1" max="50" value="20"></div><button class="primary-btn"
+                        id="runReliability">Run isolated simulation</button><small class="lab-note">Uses a temporary
+                        database. Demonstration balances are never modified.</small>
+                </article>
+                <article class="lab-results" id="labResults">
+                    <div class="empty-state"><i data-lucide="flask-conical"></i>
+                        <h3>No simulation run</h3>
+                        <p>Configure a scenario and execute a real isolated test.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+        </div>
+    </main>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <header>
+                <div>
+                    <p class="eyebrow" id="modalEyebrow">Wallet action</p>
+                    <h2 id="modalTitle">Add money</h2>
+                </div><button class="icon-btn" id="closeModal" aria-label="Close"><i data-lucide="x"></i></button>
+            </header>
+            <div id="modalBody"></div>
+        </section>
+    </div>
+
+    <div class="modal-backdrop" id="receiptBackdrop" hidden>
+        <section class="modal receipt" role="dialog" aria-modal="true">
+            <header>
+                <div>
+                    <p class="eyebrow">Transaction receipt</p>
+                    <h2>Payment successful</h2>
+                </div><button class="icon-btn" id="closeReceipt" aria-label="Close"><i data-lucide="x"></i></button>
+            </header>
+            <div class="receipt-success"><i data-lucide="check"></i></div>
+            <div id="receiptBody"></div>
+        </section>
+    </div>
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+    <div class="modal-backdrop" id="auditBackdrop" hidden>
+        <section class="modal audit-modal" role="dialog" aria-modal="true">
+            <header>
+                <div>
+                    <p class="eyebrow">Transaction audit</p>
+                    <h2>Recorded details</h2>
+                </div><button class="icon-btn" id="closeAudit" aria-label="Close"><i data-lucide="x"></i></button>
+            </header>
+            <div id="auditBody"></div>
+        </section>
+    </div>
+</body>
+
+</html>
