@@ -17,6 +17,10 @@ Mobile networks commonly deliver the same payment intent more than once. Vault p
 - Negative-balance prevention and insufficient-funds rejection
 - Ledger reconciliation and conservation checks
 - Premium responsive desktop/mobile interface
+- Isolated Reliability Lab scenarios for duplicates, concurrency, retries and overdraft protection
+- Financial Integrity Dashboard with actual wallet, external-funding and ledger checks
+- Transaction audit details with corresponding ledger entries and recorded audit events
+- CSV transaction export and actual balance-history analytics
 
 ## Technology stack
 
@@ -63,6 +67,7 @@ tests/test_wallet.py
 - `transactions`: immutable successful financial events and idempotency metadata
 - `ledger_entries`: append-only debit or credit entries linked to a transaction
 - `idempotency_keys`: unique `(requester_id, idempotency_key)` key with operation, fingerprint, and transaction reference
+- `audit_events`: append-only application audit records linked to successful transactions
 
 Entity relationships:
 
@@ -95,19 +100,20 @@ To use a temporary database, set `VAULT_DB` before starting the process.
 
 ## API endpoints
 
-| Method | Endpoint                              | Purpose                                                             |
-| ------ | ------------------------------------- | ------------------------------------------------------------------- |
-| GET    | `/api/health`                         | Service and database health                                         |
-| GET    | `/api/users`                          | Demo account list                                                   |
-| GET    | `/api/wallet/{user_id}`               | Wallet balance and account metadata                                 |
-| POST   | `/api/wallet/topup`                   | Simulated bank top-up                                               |
-| POST   | `/api/wallet/transfer`                | Transfer or merchant payment                                        |
-| GET    | `/api/transactions/{user_id}`         | Transaction history; supports `filter`, `search`, `limit`, `offset` |
-| GET    | `/api/transactions/{user_id}/summary` | Received, sent, count, and activity totals                          |
-| GET    | `/api/reconciliation`                 | Ledger and balance integrity report                                 |
-| GET    | `/api/audit`                          | Transaction audit trail                                             |
-| GET    | `/api/export`                         | Export wallet and transaction data                                  |
-| GET    | `/api/analytics`                      | Transaction and wallet activity metrics                             |
+| Method | Endpoint                                    | Purpose                                                    |
+| ------ | ------------------------------------------- | ---------------------------------------------------------- |
+| GET    | `/api/health`                               | Service and database health                                |
+| GET    | `/api/users`                                | Demo account list                                          |
+| GET    | `/api/wallet/{user_id}`                     | Wallet balance and account metadata                        |
+| POST   | `/api/wallet/topup`                         | Simulated bank top-up                                      |
+| POST   | `/api/wallet/transfer`                      | Transfer or merchant payment                               |
+| GET    | `/api/transactions/{user_id}`               | History with `filter`, `search`, `limit`, and `offset`     |
+| GET    | `/api/transactions/{user_id}/summary`       | Received, sent, count, activity and balance-history totals |
+| GET    | `/api/reconciliation`                       | Legacy reconciliation report                               |
+| GET    | `/api/integrity`                            | Complete financial integrity dashboard metrics             |
+| POST   | `/api/reliability/run`                      | Run an isolated Reliability Lab scenario                   |
+| GET    | `/api/transactions/{user_id}/{tx_id}/audit` | Transaction, ledger entries and recorded audit events      |
+| GET    | `/api/transactions/{user_id}/export`        | Download transaction history as CSV                        |
 
 Every top-up and transfer/payment request should include `Idempotency-Key: <UUID>`.
 
@@ -165,9 +171,9 @@ python -m unittest discover -s tests -v
 
 Tests use a temporary database and cover successful top-ups, transfers and merchant payments, duplicate requests, payload conflicts, concurrent duplicates, sufficient and insufficient concurrent balances, validation failures, self-transfers, invalid recipients, rollback, ledger reconciliation, conservation, and history correctness.
 
-**Actual test result:** 20 tests executed successfully on 2026-12-18; 20 passed, 0 failed.
+**Actual test result:** 23 tests executed successfully on 2026-12-18; 23 passed, 0 failed.
 
-A required concurrency demonstration was also tested: ₹1,000 top-up for Alice, 20 concurrent ₹100 payments to Bob with unique keys. Exactly 10 succeeded and 10 were rejected for insufficient funds; Alice ended at ₹0, Bob at ₹1,000, and the ledger reconciled.
+The suite includes isolated Reliability Lab and financial integrity API coverage. The browser duplicate-payment simulation uses a temporary database and reports one successful original payment, one duplicate retry, zero missing funds, and verified reconciliation.
 
 ## Six-point production scalability design
 

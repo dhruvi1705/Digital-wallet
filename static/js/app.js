@@ -574,6 +574,19 @@ async function init() {
   $("#auditBackdrop").onclick = (e) => {
     if (e.target === e.currentTarget) e.currentTarget.hidden = true;
   };
-  window.onresize = drawChart.bind(null, window._vaultActivity || []);
+  window.onresize = () => {
+    if (state.wallet) refreshAll().catch(() => {});
+  };
+
+  try {
+    await loadUsers();
+    await refreshAll();
+  } catch (err) {
+    toast(
+      "Live wallet data could not be loaded. Check that Python app.py is running.",
+      true,
+    );
+  }
+  icons();
 }
 window.addEventListener("DOMContentLoaded", init);
